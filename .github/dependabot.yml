@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The Linux binary in 1.6.0 needs BMI2 and crashes on older CPUs. CI won't catch it.
+      # https://github.com/Pagefind/pagefind/issues/1425
+      - dependency-name: pagefind
+        versions: ["1.6.0"]
     groups:
       npm-minor-patch:
         update-types:
